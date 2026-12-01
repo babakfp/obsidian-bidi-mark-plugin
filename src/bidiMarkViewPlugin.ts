@@ -16,10 +16,11 @@ const MARK_CODE_TO_NAME = {
 	[MARK.RLM]: 'RLM',
 	[MARK.LRM]: 'LRM',
 }
-const MARK_CODE_TO_LABEL = {
-	[MARK.RLM]: i18next.t('Right-to-Left Mark'),
-	[MARK.LRM]: i18next.t('Left-to-Right Mark'),
-}
+const markCodeToLabel = (code: string) =>
+	({
+		[MARK.RLM]: i18next.t('Right-to-Left Mark'),
+		[MARK.LRM]: i18next.t('Left-to-Right Mark'),
+	})[code]
 
 class BidiMarkWidget extends WidgetType {
 	constructor(private char: string) {
@@ -32,7 +33,7 @@ class BidiMarkWidget extends WidgetType {
 
 	toDOM() {
 		const name = MARK_CODE_TO_NAME[this.char]!
-		const label = MARK_CODE_TO_LABEL[this.char]!
+		const label = markCodeToLabel(this.char)!
 		return createSpan({
 			cls: `cm-bidi-mark-${name}`,
 			attr: {
