@@ -40,6 +40,13 @@ body {
 }
 ```
 
+## Supported Languages
+
+- Arabic
+- English
+- Farsi
+- Hebrew
+
 ## Development
 
 This project uses TypeScript to provide type checking and documentation.
