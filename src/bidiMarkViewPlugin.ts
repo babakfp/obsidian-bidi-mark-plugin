@@ -35,7 +35,7 @@ class BidiMarkWidget extends WidgetType {
 		const name = MARK_CODE_TO_NAME[this.char]!
 		const label = markCodeToLabel(this.char)!
 		return createSpan({
-			cls: `cm-bidi-mark-${name}`,
+			cls: `cm-bidi-mark cm-bidi-mark-${name}`,
 			attr: {
 				'aria-label': label,
 			},
